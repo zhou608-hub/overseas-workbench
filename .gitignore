@@ -1,0 +1,38 @@
+# ---- 构建产物：可重现，不入库 ----
+dist/*.html
+dist/seed.json
+dist/*.csv
+dist/*.json
+
+# ---- 凭证：绝不入库 ----
+datasources/wms/config.local.json
+**/*.secret.json
+
+# ---- 本机标识 ----
+device.json
+
+# ---- 旧结构与临时文件 ----
+_build/
+wms/out/
+_eng/
+*.png
+*.zip
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- 系统 ----
+Thumbs.db
+.DS_Store
+
+# ---- 旧结构（已被 modules/ 与 datasources/ 取代，仅保留在磁盘上备查）----
+/wms/
+/ecang/
+overview.md
+
+# ---- AI 工作区记忆（本机，不入库）----
+.workbuddy/
+
+# ---- 根目录旧产物（数据版，可重现，不入库）----
+/海外仓运营分析工作台.html
