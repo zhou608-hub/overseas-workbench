@@ -1,0 +1,15 @@
+# 统一换行：跨设备一致性的关键，Windows 上也不要 CRLF
+*            text=auto eol=lf
+*.js         text eol=lf
+*.html       text eol=lf
+*.json       text eol=lf
+*.md         text eol=lf
+*.py         text eol=lf
+*.csv        text eol=lf
+
+# 二进制，不做换行转换
+*.png        binary
+*.jpg        binary
+*.xlsx       binary
+*.xls        binary
+*.zip        binary
