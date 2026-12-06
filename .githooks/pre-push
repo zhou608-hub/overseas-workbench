@@ -1,0 +1,19 @@
+#!/bin/sh
+# 推送前自动校验：构建必须能过、模块边界必须无问题
+# 启用方式：git config core.hooksPath .githooks
+# 临时跳过：git push --no-verify
+
+echo "[pre-push] 1/2 构建校验 …"
+python tools/wb.py build --check || {
+  echo "[pre-push] 构建失败，已阻止推送。修好后再推。"
+  exit 1
+}
+
+echo "[pre-push] 2/2 模块边界检查 …"
+python tools/wb.py check || {
+  echo "[pre-push] 边界检查未通过，已阻止推送。"
+  echo "           确认无风险后可用 git push --no-verify 跳过。"
+  exit 1
+}
+
+echo "[pre-push] 通过，开始推送。"
