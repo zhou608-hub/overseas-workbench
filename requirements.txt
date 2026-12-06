@@ -1,0 +1,6 @@
+# 本项目运行时零第三方依赖（只用 Python 标准库）。
+#   - tools/wb.py      : 构建 / 校验 / 会话管理
+#   - datasources/wms/wms_pull.py : 用 urllib + xml.sax.saxutils 调 SOAP 接口
+#
+# 需要 Python >= 3.9（用到 f-string、pathlib 风格调用与 dict 保序）。
+# 无需 pip install 即可 clone 后立即 build。

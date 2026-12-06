@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "project": "overseas-warehouse-workbench",
+  "displayName": "海外仓运营分析工作台",
+  "encoding": "utf-8",
+  "newline": "lf",
+  "build": {
+    "output": "dist/app.template.html",
+    "footer": "\n</script>\n</body>\n</html>\n",
+    "baselineDir": "baseline"
+  },
+  "dataPipeline": {
+    "pullScript": "datasources/wms/wms_pull.py",
+    "config": "datasources/wms/config.local.json",
+    "outDir": "dist",
+    "products": {
+      "full": "dist/海外仓运营分析工作台.html",
+      "online": "dist/海外仓工作台_在线版.html"
+    },
+    "notes": "凭证只放 config.local.json，不入库；产物不入库，由 --manifest 记录指纹"
+  },
+  "modules": [
+    {
+      "id": "00-core-shell",
+      "order": 0,
+      "layer": "shell",
+      "title": "HTML 骨架与全局样式",
+      "depends": []
+    },
+    {
+      "id": "10-core-data",
+      "order": 10,
+      "layer": "core",
+      "title": "常量 / 工具 / 状态 / 持久化",
+      "depends": [
+        "00-core-shell"
+      ]
+    },
+    {
+      "id": "11-core-cloud",
+      "order": 11,
+      "layer": "core",
+      "title": "资料库数据表读写与同步日志",
+      "depends": [
+        "10-core-data"
+      ]
+    },
+    {
+      "id": "90-ui-kit",
+      "order": 12,
+      "layer": "ui",
+      "title": "图表与通用组件（SVG / KPI / 表格）",
+      "depends": [
+        "10-core-data"
+      ]
+    },
+    {
+      "id": "90-ui-shell",
+      "order": 13,
+      "layer": "ui",
+      "title": "导航、页头状态、空态与告警条",
+      "depends": [
+        "90-ui-kit"
+      ]
+    },
+    {
+      "id": "20-filter",
+      "order": 20,
+      "layer": "core",
+      "title": "统一时间范围与多维筛选",
+      "depends": [
+        "10-core-data"
+      ]
+    },
+    {
+      "id": "30-inbound",
+      "order": 30,
+      "layer": "feature",
+      "title": "上架分析",
+      "depends": [
+        "20-filter",
+        "90-ui-kit"
+      ]
+    },
+    {
+      "id": "31-outbound",
+      "order": 31,
+      "layer": "feature",
+      "title": "出库分析",
+      "depends": [
+        "20-filter",
+        "90-ui-kit"
+      ]
+    },
+    {
+      "id": "32-structure",
+      "order": 32,
+      "layer": "feature",
+      "title": "订单结构 · 派送分析",
+      "depends": [
+        "20-filter",
+        "90-ui-kit"
+      ]
+    },
+    {
+      "id": "33-inventory",
+      "order": 33,
+      "layer": "feature",
+      "title": "库存健康",
+      "depends": [
+        "20-filter",
+        "90-ui-kit"
+      ]
+    },
+    {
+      "id": "34-customer",
+      "order": 34,
+      "layer": "feature",
+      "title": "客户健康档案",
+      "depends": [
+        "20-filter",
+        "90-ui-kit",
+        "61-ops-ext"
+      ]
+    },
+    {
+      "id": "35-issue",
+      "order": 35,
+      "layer": "feature",
+      "title": "异常跟进",
+      "depends": [
+        "20-filter",
+        "61-ops-ext"
+      ]
+    },
+    {
+      "id": "40-dashboard",
+      "order": 40,
+      "layer": "feature",
+      "title": "总览与今日待处理",
+      "depends": [
+        "20-filter",
+        "90-ui-kit"
+      ]
+    },
+    {
+      "id": "50-datasource",
+      "order": 50,
+      "layer": "feature",
+      "title": "数据源配置与 API 对接",
+      "depends": [
+        "11-core-cloud"
+      ]
+    },
+    {
+      "id": "60-import-xls",
+      "order": 60,
+      "layer": "feature",
+      "title": "CSV / 粘贴导入与 XLSX·XLS 解析",
+      "depends": [
+        "10-core-data"
+      ]
+    },
+    {
+      "id": "61-ops-ext",
+      "order": 61,
+      "layer": "feature",
+      "title": "轨迹 / 关联关系 / 余额 / 客户分类数据层",
+      "depends": [
+        "10-core-data"
+      ]
+    },
+    {
+      "id": "62-ops-import",
+      "order": 62,
+      "layer": "feature",
+      "title": "追加型导入器与分类规则编辑器",
+      "depends": [
+        "61-ops-ext",
+        "60-import-xls"
+      ]
+    },
+    {
+      "id": "95-runtime",
+      "order": 95,
+      "layer": "runtime",
+      "title": "事件路由、刷新、初始化与备份",
+      "depends": [
+        "*"
+      ]
+    }
+  ],
+  "session": {
+    "dir": "sessions",
+    "currentFile": "SESSION.md",
+    "decisionsFile": "DECISIONS.md",
+    "handoffFile": "HANDOFF.md"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "endpoint": "https://oms.wms.dicang4pl.com/default/svc/web-service",
+  "appToken": "<appToken>",
+  "appKey": "<appKey>",
+  "services": {
+    "warehouse": "getWarehouse",
+    "orders": "getOrderList",
+    "inbound": "getAsnList",
+    "inventory": "getProductInventory",
+    "tracking": "getOrderTracking"
+  },
+  "accounts": [
+    {
+      "name": "客户A",
+      "appToken": "<appToken>",
+      "appKey": "<appKey>"
+    }
+  ],
+  "note": "复制为 config.local.json 后填真值；config.local.json 已在 .gitignore，不会入库。"
+}
